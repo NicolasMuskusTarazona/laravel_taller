@@ -2,6 +2,15 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CamperController;
+
+Route::apiResource('campers', CamperController::class)
+    ->middleware([
+        'show' => 'check.camper',
+        'update' => 'check.camper',
+        'destroy' => 'check.camper'
+    ]);
+
 
 /*
 |--------------------------------------------------------------------------
@@ -17,3 +26,4 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
