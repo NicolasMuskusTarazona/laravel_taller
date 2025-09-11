@@ -3,21 +3,20 @@
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
+use App\Models\Payment;
+use App\Models\Booking;
 
-/**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Payment>
- */
 class PaymentFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
+    protected $model = Payment::class;
+
     public function definition(): array
     {
         return [
-            //
+            'booking_id' => Booking::factory(),
+            'amount'     => fake()->randomFloat(2, 50, 1000),
+            'method'     => fake()->randomElement(['card', 'cash', 'paypal']),
+            'paid_at'    => fake()->dateTimeBetween('-1 month', 'now'),
         ];
     }
 }

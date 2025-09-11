@@ -3,21 +3,16 @@
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
+use App\Models\Amenity;
 
-/**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Amenity>
- */
 class AmenityFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
+    protected $model = Amenity::class;
+
     public function definition(): array
     {
         return [
-            //
+            'name' => fake()->unique()->word(), // o puedes usar fake()->randomElement([...])
         ];
     }
 }
