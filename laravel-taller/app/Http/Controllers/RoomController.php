@@ -13,12 +13,12 @@ class RoomController extends Controller
         return Room::with('amenities')->get(); // Lista rooms con amenities
     }
 
-    public function store(Request $request)
+    public function store(StoreRoomRequest $request)
     {
-        $room = Room::create($request->all());
+        $room = Room::create($request->validated());
         return response()->json($room, 201);
     }
-
+        
     public function show(Room $room)
     {
         return $room->load('amenities'); // Trae room con amenities
