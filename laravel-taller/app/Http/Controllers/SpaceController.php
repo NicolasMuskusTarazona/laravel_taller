@@ -7,62 +7,45 @@ use Illuminate\Http\Request;
 
 class SpaceController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    // Listar todas las sedes
     public function index()
     {
-        // Lista todos los espacios
-        return Space::all();
+        return response()->json(Space::all(), 200);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    // Crear una nueva sede
     public function store(Request $request)
     {
-        // Validación básica
         $request->validate([
-            'name'        => 'required|string|max:255',
-            'location'    => 'nullable|string|max:255',
-            'description' => 'nullable|string',
+            'name' => 'required|string|max:120',
+            'location' => 'nullable|string|max:255',
+            'description' => 'nullable|string|max:500',
         ]);
 
-        $space = Space::create($request->all());
+        $space = Space::create($request->only(['name','location','description']));
 
         return response()->json($space, 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Space $space)
+    // Mostrar una sede
+    public function show($id)
     {
-        // Muestra detalle de un espacio
-        return $space;
+        $space = Space::findOrFail($id);
+        return response()->json($space, 200);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Space $space)
+    // Actualizar sede
+    public function update(Request $request, $id)
     {
-        $request->validate([
-            'name'        => 'sometimes|required|string|max:255',
-            'location'    => 'nullable|string|max:255',
-            'description' => 'nullable|string',
-        ]);
-
-        $space->update($request->all());
-
-        return response()->json($space);
+        $space = Space::findOrFail($id);
+        $space->update($request->only(['name','location','description']));
+        return response()->json($space, 200);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Space $space)
+    // Eliminar sede
+    public function destroy($id)
     {
+        $space = Space::findOrFail($id);
         $space->delete();
         return response()->json(null, 204);
     }

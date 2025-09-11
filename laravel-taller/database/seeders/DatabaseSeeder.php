@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
             SpaceRoomSeeder::class,
             MemberSeeder::class,
             BookingPaymentSeeder::class,
+            RoomSeeder::class,
         ]);
-    }
-    
+    }    
 }

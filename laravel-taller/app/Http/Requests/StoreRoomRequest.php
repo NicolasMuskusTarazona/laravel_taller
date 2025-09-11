@@ -8,7 +8,7 @@ class StoreRoomRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true; // permite usarlo sin problemas
+        return true;
     }
 
     public function rules(): array

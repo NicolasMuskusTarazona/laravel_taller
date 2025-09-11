@@ -13,13 +13,12 @@ class UpdateRoomRequest extends FormRequest
 
     public function rules(): array
     {
-        $roomId = $this->route('room')->id ?? null; // evita conflicto con su mismo registro
         return [
             'space_id'  => ['sometimes','exists:spaces,id'],
-            'name'      => ['sometimes','string','min:3','max:120',"unique:rooms,name,$roomId"],
+            'name'      => ['sometimes','string','min:3','max:120'],
             'capacity'  => ['sometimes','integer','min:1','max:200'],
             'type'      => ['sometimes','in:meeting,workshop,phonebooth,auditorium'],
-            'is_active' => ['boolean'],
+            'is_active' => ['sometimes','boolean'],
         ];
     }
 }

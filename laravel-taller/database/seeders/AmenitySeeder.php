@@ -9,7 +9,15 @@ class AmenitySeeder extends Seeder
 {
     public function run(): void
     {
-        collect(['projector','whiteboard','tv','conference_speaker','coffee_machine'])
-            ->each(fn($n) => Amenity::create(['name' => $n]));
+        $amenities = [
+            ['name' => 'Proyector HD'],
+            ['name' => 'Pantalla'],
+            ['name' => 'Pizarra'],
+            ['name' => 'WiFi'],
+        ];
+
+        foreach ($amenities as $amenity) {
+            Amenity::updateOrCreate(['name' => $amenity['name']], $amenity);
+        }
     }
 }

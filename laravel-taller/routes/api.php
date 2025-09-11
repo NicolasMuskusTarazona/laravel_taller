@@ -12,23 +12,35 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\InvoiceController;
 
-// Rutas API CRUD para todos los recursos
+// Rutas públicas
 Route::apiResources([
     'plans'     => PlanController::class,
     'spaces'    => SpaceController::class,
     'rooms'     => RoomController::class,
     'amenities' => AmenityController::class,
-    'members'   => MemberController::class,
-    'bookings'  => BookingController::class,
-    'payments'  => PaymentController::class,
-    'invoices'  => InvoiceController::class,
 ]);
 
-// Rutas específicas para relacionar Rooms y Amenities
-Route::post('rooms/{room}/amenities/{amenity}', [RoomController::class, 'attachAmenity']);
-Route::delete('rooms/{room}/amenities/{amenity}', [RoomController::class, 'detachAmenity']);
+// Rutas "protegidas" (pero sin login ni redirección)
+Route::group([], function () {
 
-// Ruta para usuario autenticado con Sanctum
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+    Route::apiResources([
+        'members'   => MemberController::class,
+        'bookings'  => BookingController::class,
+        'payments'  => PaymentController::class,
+        'invoices'  => InvoiceController::class,
+    ]);
+
+    // Relacionar Rooms y Amenities
+    Route::post('/rooms/{room}/amenities/{amenity}', [RoomController::class, 'attachAmenity']);
+    Route::delete('/rooms/{room}/amenities/{amenity}', [RoomController::class, 'detachAmenity']);
+    Route::get('/rooms/{room}/amenities', [RoomController::class, 'amenities']);
+
+
+
+    // Usuario actual (solo ejemplo, no requiere auth)
+    Route::get('/user', function (Request $request) {
+        return response()->json([
+            'message' => 'No auth needed, just an example',
+        ]);
+    });
 });
